@@ -1,6 +1,6 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0",
+  "versionCode": 2,
+  "versionName": "1.1",
   "apkUrl": "https://raw.githubusercontent.com/sptowns/puck-firmware-7f3k/main/puck/shift-face.apk",
-  "sha256": "2bc41d8fe652b5ee705cbdc59e3c70344e02303f73a81c9d5a91757f4cc263b9"
+  "sha256": "f0c65c6f5c35eb3693eee497328590ae89f2545e09d7e0ce8a2cdd0fc944c619"
 }
