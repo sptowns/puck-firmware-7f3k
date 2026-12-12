@@ -7,10 +7,10 @@
     {
       "package": "com.sptowns.shiftface",
       "name": "Shift Face",
-      "versionCode": 3,
-      "versionName": "1.2",
+      "versionCode": 4,
+      "versionName": "1.3",
       "apkUrl": "https://raw.githubusercontent.com/sptowns/puck-firmware-7f3k/main/puck/shift-face.apk",
-      "sha256": "bfd6d922e22aeb3eda7b18e5bef3bd1843213176dfb6000f8ffe1a6375b9de18"
+      "sha256": "d105fee765603fef2638cbfe8be059795ee969c7227eccd4a04bb39307eb9d99"
     }
   ]
 }
