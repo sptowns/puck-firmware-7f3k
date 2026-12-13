@@ -1,16 +1,16 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
-  "apkUrl": "https://raw.githubusercontent.com/sptowns/puck-firmware-7f3k/main/puck/shift-tile.apk?v=7",
-  "sha256": "be4f1556145baefbe1d8af7965db70a2e30e4e365f8e6ad3af19074f636deee1",
+  "versionCode": 8,
+  "versionName": "1.7",
+  "apkUrl": "https://raw.githubusercontent.com/sptowns/puck-firmware-7f3k/main/puck/shift-tile.apk?v=8",
+  "sha256": "10f07320309be93bbc8ed78f8990ccc8743e295e6bda9ae09190f6aca575a24b",
   "apps": [
     {
       "package": "com.sptowns.shiftface",
       "name": "Shift Face",
-      "versionCode": 12,
-      "versionName": "2.1",
-      "apkUrl": "https://raw.githubusercontent.com/sptowns/puck-firmware-7f3k/main/puck/shift-face.apk?v=12",
-      "sha256": "b29a397bdcf8fcadda8dd8634f147d79edbcf6c525d11134b98d8160ee5314fb"
+      "versionCode": 13,
+      "versionName": "2.2",
+      "apkUrl": "https://raw.githubusercontent.com/sptowns/puck-firmware-7f3k/main/puck/shift-face.apk?v=13",
+      "sha256": "01bee9c2e08960d47114506180a7f0ec628bb4f2fc21930a41b5e7d1241a0081"
     }
   ]
 }
