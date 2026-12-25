@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>At the Feeder</title><style>
+body{margin:0;background:#1a1512;color:#f3e9d7;font-family:Georgia,serif;padding:20px 14px 40px;box-sizing:border-box}
+.wrap{max-width:760px;margin:0 auto}
+h1{text-align:center;font-weight:normal;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:#c9a86a;margin:6px 0 18px}
+.frame{background:linear-gradient(145deg,#6b4a2b,#3d2817 40%,#7a5636 70%,#2e1d10);padding:14px;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.65),inset 0 0 0 2px #c9a86a,inset 0 0 0 5px #241708}
+.mat{background:#f7efdd;padding:12px;border-radius:2px}
+video{width:100%;display:block;border-radius:2px;background:#000}
+.plate{text-align:center;color:#e8d5ae;padding:12px 4px 2px;font-size:17px}
+.story{text-align:center;font-size:18px;line-height:1.5;margin:20px 8px}
+h2{text-align:center;font-weight:normal;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:#c9a86a;margin:30px 0 12px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:640px){.picks{grid-template-columns:repeat(4,1fr)}}
+.pick{background:#2a2019;border:1px solid #4a3826;border-radius:8px;overflow:hidden;color:#f3e9d7;text-decoration:none;cursor:pointer}
+.pick img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.pick span{display:block;padding:8px;font-size:13px;text-align:center}
+.note,.foot{text-align:center;color:#a68f6d;font-size:13px;margin-top:14px}
+</style></head><body><div class="wrap">
+<h1>At the Feeder</h1>
+<div class="frame"><div class="mat"><video id="vid" controls playsinline preload="metadata"></video></div>
+<div class="plate" id="plate"></div></div>
+<p class="story" id="story"></p>
+<h2 id="picktitle">Last four rare</h2><div class="picks" id="picks"></div>
+<p class="foot">Rare-or-favorite lane · three a week · for Anna, via Mira</p>
+</div><script>
+let DATA=null;
+function show(p){document.getElementById('vid').poster=p.snapshot||'';
+document.getElementById('vid').src=p.clip||'';
+document.getElementById('plate').textContent=(p.species||'Visitor')+(p.when?' · '+p.when:'');
+document.getElementById('story').textContent=p.story||'';window.scrollTo({top:0,behavior:'smooth'});}
+fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{DATA=d;
+show(d.featured);
+const box=document.getElementById('picks');
+(d.picks||[]).slice(0,4).forEach(p=>{const a=document.createElement('a');a.className='pick';
+a.innerHTML='<img loading="lazy" alt=""><span></span>';
+a.querySelector('img').src=p.snapshot||'';
+a.querySelector('span').textContent=(p.species||'Visitor')+(p.when?' · '+p.when:'');
+a.onclick=()=>show(p);box.appendChild(a);});
+if(!(d.picks||[]).length)document.getElementById('picktitle').textContent='The last four rare will collect here';
+}).catch(()=>{document.getElementById('story').textContent='The feeder is listening.';});
+</script></body></html>
