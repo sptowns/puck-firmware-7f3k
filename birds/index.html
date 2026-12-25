@@ -24,19 +24,25 @@ h2{text-align:center;font-weight:normal;letter-spacing:.1em;text-transform:upper
 <p class="story" id="story"></p>
 <h2 id="picktitle">Last four rare</h2><div class="picks" id="picks"></div>
 </div><script>
-let DATA=null;
-function show(p){document.getElementById('vid').poster=p.snapshot||'';
-document.getElementById('vid').src=p.clip||'';
-document.getElementById('plate').textContent=(p.species||'Visitor')+(p.when?' · '+p.when:'');
-document.getElementById('story').textContent=p.story||'';window.scrollTo({top:0,behavior:'smooth'});}
-fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{DATA=d;
-show(d.featured);
+// One frame, rolling videos: the last five picks play sequentially
+// through the single featured frame, then loop (Sean Dec 25, 2026).
+let PLAY=[],IDX=0;
+function show(i){if(!PLAY.length)return;IDX=((i%PLAY.length)+PLAY.length)%PLAY.length;
+const p=PLAY[IDX],v=document.getElementById('vid');
+v.poster=p.snapshot||'';v.src=p.clip||'';
+document.getElementById('plate').textContent=(p.species||'Visitor')+(p.when?' \u00b7 '+p.when:'');
+document.getElementById('story').textContent=p.story||'';}
+fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
+PLAY=(d.playlist&&d.playlist.length?d.playlist:[d.featured,...(d.picks||[])]).slice(0,5);
+show(0);
+const v=document.getElementById('vid');
+v.addEventListener('ended',()=>{if(PLAY.length>1){show(IDX+1);v.play().catch(()=>{});}});
 const box=document.getElementById('picks');
-(d.picks||[]).slice(0,4).forEach(p=>{const a=document.createElement('a');a.className='pick';
+PLAY.slice(1,5).forEach((p,j)=>{const a=document.createElement('a');a.className='pick';
 a.innerHTML='<img loading="lazy" alt=""><span></span>';
 a.querySelector('img').src=p.snapshot||'';
-a.querySelector('span').textContent=(p.species||'Visitor')+(p.when?' · '+p.when:'');
-a.onclick=()=>show(p);box.appendChild(a);});
-if(!(d.picks||[]).length)document.getElementById('picktitle').textContent='The last four rare will collect here';
+a.querySelector('span').textContent=(p.species||'Visitor')+(p.when?' \u00b7 '+p.when:'');
+a.onclick=()=>{show(j+1);window.scrollTo({top:0,behavior:'smooth'});};box.appendChild(a);});
+if(PLAY.length<2)document.getElementById('picktitle').textContent='The last four rare will collect here';
 }).catch(()=>{document.getElementById('story').textContent='The feeder is listening.';});
 </script></body></html>
