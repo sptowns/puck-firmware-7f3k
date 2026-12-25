@@ -19,7 +19,7 @@ h2{text-align:center;font-weight:normal;letter-spacing:.1em;text-transform:upper
 .note,.foot{text-align:center;color:#a68f6d;font-size:13px;margin-top:14px}
 </style></head><body><div class="wrap">
 <h1>At the Feeder</h1>
-<div class="frame"><div class="mat"><video id="vid" controls playsinline autoplay muted loop preload="auto"></video></div>
+<div class="frame"><div class="mat"><video id="vid" controls playsinline autoplay muted preload="auto"></video></div>
 <div class="plate" id="plate"></div></div>
 <p class="story" id="story"></p>
 <h2 id="picktitle">Last four rare</h2><div class="picks" id="picks"></div>
@@ -36,7 +36,7 @@ fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
 PLAY=(d.playlist&&d.playlist.length?d.playlist:[d.featured,...(d.picks||[])]).slice(0,5);
 show(0);
 const v=document.getElementById('vid');
-v.addEventListener('ended',()=>{if(PLAY.length>1){show(IDX+1);v.play().catch(()=>{});}});
+v.addEventListener('ended',()=>{show(IDX+1);v.play().catch(()=>{});});
 const box=document.getElementById('picks');
 PLAY.slice(1,5).forEach((p,j)=>{const a=document.createElement('a');a.className='pick';
 a.innerHTML='<img loading="lazy" alt=""><span></span>';
